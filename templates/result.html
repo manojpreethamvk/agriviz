@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <img src="/{{ img }}" class="img-fluid border" alt="uploaded leaf">
+  </div>
+  <div class="col-md-8">
+    <h3>{{ info.display_name or class_name }}</h3>
+    <p><strong>Confidence:</strong> {{ conf }}%</p>
+    <h5>Description</h5>
+    <p>{{ info.description }}</p>
+    <h5>Prevention</h5>
+    <p>{{ info.prevention }}</p>
+    <h5>Treatment</h5>
+    <p>{{ info.treatment }}</p>
+    <h5>Recommended Products</h5>
+    {% if products %}
+      <ul>
+      {% for p in products %}
+        <li>{{ p.name }} — ${{ p.price }}
+          <a href="/buy/{{ p.id }}" class="btn btn-sm btn-primary ms-2">Buy</a>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>No product recommended.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

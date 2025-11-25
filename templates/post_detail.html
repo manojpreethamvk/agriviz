@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ post.title }}</h3>
+<p><small>by {{ post.user }} — {{ post.created_at.strftime("%Y-%m-%d %H:%M") }}</small></p>
+<p>{{ post.body }}</p>
+{% if post.image %}
+  <img src="/{{ post.image }}" class="img-fluid" />
+{% endif %}
+
+<hr>
+<h5>Comments</h5>
+<form action="/post/{{ post.id }}" method="post">
+  <div class="mb-2">
+    <input class="form-control" name="user" placeholder="Your name (optional)"/>
+  </div>
+  <div class="mb-2">
+    <textarea class="form-control" name="text" placeholder="Write a comment..." required></textarea>
+  </div>
+  <button class="btn btn-primary">Comment</button>
+</form>
+
+{% for c in comments %}
+<div class="border rounded p-2 mt-2">
+  <p><strong>{{ c.user }}</strong> — <small>{{ c.created_at.strftime("%Y-%m-%d %H:%M") }}</small></p>
+  <p>{{ c.text }}</p>
+</div>
+{% endfor %}
+{% endblock %}

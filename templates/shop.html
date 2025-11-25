@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroViz - Shop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 48px;
+        }
+
+        .price {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .buy-btn {
+            background: #2e7d32;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .buy-btn:hover {
+            background: #1b5e20;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">AgroViz - Shop</div>
+
+    <div class="container">
+
+        {% if products|length == 0 %}
+            <h2>No Products Found</h2>
+        {% else %}
+        <div class="product-grid">
+
+            {% for p in products %}
+            <div class="product-card">
+
+                <!-- Product Image -->
+                <img src="{{ p.image }}" alt="{{ p.name }}">
+
+                <!-- Product Name -->
+                <div class="product-name">{{ p.name }}</div>
+
+                <!-- Price -->
+                <div class="price">₹ {{ p.price }}</div>
+
+                <!-- Buy Button -->
+                <a href="/buy/{{ p.id }}">
+                    <button class="buy-btn">Buy Now</button>
+                </a>
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
